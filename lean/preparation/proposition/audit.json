@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "没有给和项设上界，也没有预先固定指数。交换加项时同一组见证仍表达同一解。",
+      "clause": "existence",
+      "conclusion": "构造任意一组表外见证即可证明目标。否证必须排尽原范围内的所有表外见证。",
+      "definitions": "十例记为固定的幂值类。每个候选由三个底数及各自的指数计算三个数值。",
+      "dependencies": "印本第 515 页式（2）′和十例直接解释首问。命题定义对文献定理没有证明依赖。",
+      "hypotheses": "正性、两两互素、严格倒数界和幂和等式均限制这个存在见证。",
+      "nonvacuity": "印本十组均是合格解，可检验题设确有实例。它们逐一被新解条件排除。",
+      "quantifiers": "六个自然数在同一个存在式中绑定。同一组见证须同时满足所有合取项。",
+      "scope_and_credit": "首问由 Darmon 和 Granville 提出。随后关于全部指数至少为三的分句另有更窄的指数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第 5.2 节以各项为正处理式（2）′。零项会带来零加一等退化情形，故按此语境排除。",
+      "clause": "positive-bases",
+      "conclusion": "一旦给出候选，其三个底数逐一满足正性检查，任一底数为零都不构成见证。",
+      "definitions": "自然数域配合严格大于零刻画正整数。允许任何一个底数按该域取值一。",
+      "dependencies": "印本第 515 页首例保留一，第 532–533 页给出正项语境，Lean 使用自然数严格序。",
+      "hypotheses": "底数的正性与互素性同时成立。每条互素条件继续作用于同一组见证。",
+      "nonvacuity": "首例底数为一、二、三，确实符合正性和互素性。其幂值正好命中排除列表。",
+      "quantifiers": "三个底数均在存在式内取自然数，三个显式正性约束分别作用于各自底数。",
+      "scope_and_credit": "以正项表示读原问。非零有号表示可经移项及取绝对值归入正项表示，符号变化不另计为新解。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零指数被明确排除。指数一使单个倒数等于一，必然被严格倒数界排除。",
+      "clause": "positive-exponents",
+      "conclusion": "候选可自由选择三个正整数指数，只要其倒数和与其他合取项一起成立。",
+      "definitions": "每个严格正性条件排除零指数，指数域和用于求倒数的实数域在目标中分别表达。",
+      "dependencies": "印本第 515 页的三个指数也是三个倒数的分母。Lean 的正性排除零分母。",
+      "hypotheses": "先有三个指数的正性，再在同一见证上施加倒数和严格小于一。",
+      "nonvacuity": "首例选七、三、二为指数，验证正性和倒数界可以同时满足。",
+      "quantifiers": "三个指数各由同一存在式绑定为自然数，和与三个底数逐一配对。",
+      "scope_and_credit": "原问首分句允许指数二。紧随的后半句才额外要求所有指数至少为三。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "底数一与任意正自然数互素。若一个素因子同时进入两个底数，候选直接被排除。",
+      "clause": "pairwise-coprimality",
+      "conclusion": "三个 Nat.Coprime 合取落实式（2）′所说的互素幂，不需要另加对指数的互素假设。",
+      "definitions": "自然数底数任一对的最大公因数等于一。底数与其正整数次幂具有相同的素因子。",
+      "dependencies": "这里只用幂与底数的素因子关系和幂和等式。一般有系数的式（2）可有不同的互素关系。",
+      "hypotheses": "在系数均为一的等式下，若某素数整除任两个幂值，便整除第三个。因此三个底数整体互素也在此等式下推出两两互素。",
+      "nonvacuity": "对十例的三个最大公因数各自求值，三十个结果均为一。",
+      "quantifiers": "一组候选需要同时通过三个互素条件，每一对不同下标的底数恰覆盖一次。",
+      "scope_and_credit": "互素条件依据 Darmon 和 Granville 的式（2）′。综述 v2 第 1.2 节命题 1.4 也解释了系数为一时的关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二、三、六的倒数和等于一，故被排除。二、三、七的倒数和为四十二分之四十一，符合界。",
+      "clause": "strict-reciprocal-bound",
+      "conclusion": "只有倒数和严格小于一的候选进入新解判断，所有其余存在条件仍然适用。",
+      "definitions": "先把自然数指数嵌入实数，三个商表达通常的数学倒数并在实数中相加。",
+      "dependencies": "实数强制转换保留正整数值和通常分数的次序。目标依赖 Mathlib 的实数除法与序。",
+      "hypotheses": "三个指数均为正，分母非零。严格小于号与印本式（2）′一致。",
+      "nonvacuity": "逐项计算印本十例的倒数和，分别落在四十二分之四十一、二十分之十九、十八分之十七或二十四分之二十三。",
+      "quantifiers": "倒数限制评估同一个存在见证的三个指数，候选可选择任何符合该限制的指数。",
+      "scope_and_credit": "严格倒数界来自原问所在式（2）′。综述的有界结论应在这一同样的倒数范围内解读。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "加项交换保留和。正加项各自严格小于和项，和项继续固定在第三个坐标。",
+      "clause": "power-sum",
+      "conclusion": "一般候选须满足等式再与十例比较。该等式与印本十例的统一形式相同。",
+      "definitions": "自然数幂先计算数值，然后在自然数域中相加并与第三个幂值作等式比较。",
+      "dependencies": "自然数幂和自然数加法已由 Mathlib 提供。数值核验直接使用精确整数运算。",
+      "hypotheses": "方程把三个系数固定为一。正性、互素性和倒数界同时作用于产生这些幂的见证。",
+      "nonvacuity": "重算第十例得到 1406408618241 加 2399506333156 等于 3805914951397。其余九例同样逐条核对。",
+      "quantifiers": "同一存在见证的三个底数和三个指数分别形成左侧两个加项和右侧的和。",
+      "scope_and_credit": "按第 515 页的紧邻上下文把问句中的 (2) 对回式（2）′和十个单位系数例子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第三行按印本顺序记录为 343、169、512，第二个加项较小。交换条件仍会准确屏蔽这组值。",
+      "clause": "printed-ten",
+      "conclusion": "十行输入 Lean 列表的数值与印本等式计算所得一致。候选指向固定列表中的成员时不算新解。",
+      "definitions": "每行记录两个加项的幂值及和项的幂值。顺序逐行对应印本的五小五大十例。",
+      "dependencies": "直接核对冻结印本第 515 页和两种语言的十行。使用大整数运算核验 Lean 常量。",
+      "hypotheses": "每行经精确计算满足幂和、正性、三对互素性和严格倒数界。第一行选指数七表示一。",
+      "nonvacuity": "将加项按数值排序作核验键后，十个键仍两两不同。固定列表确实排除十个等价类。",
+      "quantifiers": "一个局部有限列表固定印本十组幂值。所有候选共同与这同一张列表比较。",
+      "scope_and_credit": "五小例由 Blair Kelly III、Reese Scott 和 Benne de Weger 各自独立找到，五大例由 Beukers 和 Zagier 找到。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把一改写为八次幂或更高次幂仍落入第一行。指数六的倒数和恰等于一。",
+      "clause": "unit-example",
+      "conclusion": "首例的两加项幂值为一和八，和项为九。列表第一行正好排除这一等价类。",
+      "definitions": "一的任意正整数次幂都等于一，所以该幂值和其余两项合为同一数值三元组。",
+      "dependencies": "印本首例写一，冻结稿展示其合法的正整数指数代表，Lean 列表只需保存幂值。",
+      "hypotheses": "首例取三个指数七、三、二。倒数和为四十二分之四十一，三个底数的最大公因数成对为一。",
+      "nonvacuity": "一加八等于九，且指数七给出合法代表，直接验证允许单位底数的假设。",
+      "quantifiers": "底数一的指数也随见证存在量化。指数七只用于说明印本首例符合假设。",
+      "scope_and_credit": "把单位底数的各种指数写法归为同一解，对应首问所处的幂值三元组语境。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换第一例得到八、一、九，第二个列表检查仍排除它。和项不同的候选不会与该例误认。",
+      "clause": "distinct-modulo-swap",
+      "conclusion": "候选两个次序均不在列表即为新解。否定目标意味着每个合格候选至少一个次序命中列表。",
+      "definitions": "同一比较类固定和项，两个加项构成无序的一对。数值相同的不同幂表示也在同一类。",
+      "dependencies": "Lean 使用同一有限列表的成员关系。比较规则由双语冻结稿明示，综述表 1.2 采用相同的交换约定。",
+      "hypotheses": "倒数界和互素性先约束见证。新解比较读取满足这些假设的见证求得的数值。",
+      "nonvacuity": "十个归并键互不相同。每个已知例及其两个加项互换后的表示均被排除。",
+      "quantifiers": "两个列表成员否定同时作用于同一个候选。第二个检查只交换前两个坐标。",
+      "scope_and_credit": "Darmon 和 Granville 的首问要求寻找更多解。交换加项和改变同一幂值的表示都不提供额外解。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "546dad28c70531eeb344765fe8d21ee37b88881e8423650350eba88fbb96b245",
+  "repository": "lean4human/L4H-20261214-071435-034B-AdditionalFermatCatalanSolution",
+  "reviewer_operation": "site-review-6skvguBcNcThPat3h13AE8axchgAN_xdBBEyESuNDUw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1995 年 Bull. London Math. Soc. 第 27 卷第 6 期印本页码为 513–543，作者自存印本 PDF 的第 3 页对应第 515 页。原句为 “We wonder whether there are any more solutions to (2): in particular, whether there are any with p,q,r ≥ 3.” 首分句承接式（2）′及前面的五小五大十例，问题是在同样的正整数、互素和严格倒数条件下能否得到十例外的幂值类。第 5.2 节第 532–533 页给出正项语境。当前稿与目标保留六个共同的存在见证、三对互素关系、严格倒数界、幂和等式和交换意义下的十例排除。证明提供表外的一组，否证说明任意合格的正整数见证都落入十类。固定指数的定理 2、所有幂值三元组的有限性及随后三个指数至少为三的特问均有相应而各自独立的范围。Sikora 2024 年 v1 第 2 页列出相同十例，给出有界测试。Ratcliffe 和 Grechuk 的 arXiv v2 第 1.1 节表 1.2 与命题 1.3 报告了该严格倒数条件下和项至多二的第一百次幂的穷尽范围。所核对的文献未提供这一冻结目标的可核验完整解答。站内命题与解答各用对应题仓固定提交的正式检查及实际回执验收。",
+  "source_digest": "d13f146847a2ff08f3e02840b90db9edf22e8d617bd7d663cd3111341da6fc00",
+  "target_id": "proposition"
+}
