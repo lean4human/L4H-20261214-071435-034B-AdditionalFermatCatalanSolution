@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2f3f09a9a99d3e2900a8571be2b54ad2cc41aaa35331273486cff1b459b72dc8",
-      "source": {
-        "revision": "908ccfc2a175309aea98b264621e306472f0ac79",
-        "path": "README.md",
-        "sha256": "d13f146847a2ff08f3e02840b90db9edf22e8d617bd7d663cd3111341da6fc00",
-        "authors": [
-          "Henri Darmon",
-          "Andrew Granville"
-        ],
-        "locator": "Printed p. 515 (PDF p. 3), first clause of the question after the ten examples following the Fermat–Catalan conjecture. Section 5.2, pp. 532–533, treats the positive case.",
-        "prior_credit": "Darmon and Granville posed the question. The paper credits Blair Kelly III, Reese Scott and Benne de Weger with independently finding the five small examples, and Frits Beukers and Don Zagier with finding the five large examples."
-      },
       "reading": {
         "en": {
           "statement": "Is there a solution to $x^p+y^q=z^r$ under the assumptions below whose power-value triple differs from all ten examples listed here? Two triples count as the same when their sum values agree and their addend values agree after a possible swap. The examples appear in their printed order.\n\n1. $1+2^{3}=3^{2}$\n2. $2^{5}+7^{2}=3^{4}$\n3. $7^{3}+13^{2}=2^{9}$\n4. $2^{7}+17^{3}=71^{2}$\n5. $3^{5}+11^{4}=122^{2}$\n6. $17^{7}+76271^{3}=21063928^{2}$\n7. $1414^{3}+2213459^{2}=65^{7}$\n8. $9262^{3}+15312283^{2}=113^{7}$\n9. $43^{8}+96222^{3}=30042907^{2}$\n10. $33^{8}+1549034^{2}=15613^{3}$",
@@ -36,7 +23,44 @@
           "title": "费马–卡塔兰方程是否还有新解",
           "value": "命题要求给出印本十个幂值三元组之外的一个见证。交换两个加项所得的三元组视为相同，同一个幂值的不同底数与指数表示也按数值比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除零底数、零指数、倒数和等于一及大于一的情形。允许底数一及指数二。正指数为一时倒数和至少为一，已由严格界排除。",
+        "correspondence": {
+          "conclusion": "存在一组满足全部条件的见证，并且其幂值在固定十例的交换等价类之外。否定该存在式给出同一范围内的十例穷尽性。",
+          "correspondence": "中英文共用同一幂和等式、严格界及十组公式。Lean 让一个存在量词跨过全部条件，再检查幂值的两个加项次序均未出现在列表中。",
+          "definitions": "比较对象是三个正整数幂的数值。两个加项可以互换，第三项固定为和。底数或指数的不同写法产生同一幂值时，沿用同一个数值项。",
+          "hypotheses": "六个见证均为正自然数，三个底数两两互素，指数倒数和严格小于一，并且三项满足系数均为一的幂和等式。",
+          "reviewer": "site-review-6skvguBcNcThPat3h13AE8axchgAN_xdBBEyESuNDUw",
+          "scope": "首分句对所有合格指数取存在量词。后半句特问三个指数都至少为三。第 515 页定理 2 处理每组固定指数的有限性，式（2）′的猜想处理幂值三元组整体的有限性。",
+          "source_statement": "Darmon 与 Granville 于 1995 年在印本第 515 页的式（2）′后列出五小五大十例。紧接的问句首分句询问是否还有别的解。印本的该分句写 (2)，邻接的十例及承接的式（2）′定位到三个系数均为一的方程。"
+        },
+        "dependencies": "固定印本第 515 页与第 532–533 页确立问题语境。目标导入 Mathlib 并使用自然数幂、Nat.Coprime、实数除法与有限列表。后续文献只用于判断答案覆盖范围。命题 elaboration 和证明验收使用题仓正式 CI 及同次运行回执。",
+        "domains": "以第 532–533 页第 5.2 节的正项语境固定非零正整数模型。将非零有号恒等式写成三项和为零后，把符号与其余两项相反的一项单列在等号一侧，再取各项绝对值，就得到一个正项幂和等式，且保留指数倒数和与互素性。冻结题直接使用该正项表示。",
+        "evidence": {
+          "audit_sha256": "1e55905bc8128689a3bf81e761e02eb32bc905bebb7b5c6c2460096d88982594",
+          "owner_pull_request": 1,
+          "proposal_sha256": "546dad28c70531eeb344765fe8d21ee37b88881e8423650350eba88fbb96b245"
+        },
+        "nonvacuity": "按印本十例逐项用大整数重算幂、加法、三个最大公因数和倒数和。十组均满足正整数条件，按加项交换归并后仍为十组。首例的指数可取七、三、二，倒数和为四十二分之四十一。",
+        "preparer": "site-publication-908ccfc2a175309aea98b264621e306472f0ac79",
+        "reviewer": "site-review-6skvguBcNcThPat3h13AE8axchgAN_xdBBEyESuNDUw",
+        "source_sha256": "d13f146847a2ff08f3e02840b90db9edf22e8d617bd7d663cd3111341da6fc00",
+        "target_digest": "2f3f09a9a99d3e2900a8571be2b54ad2cc41aaa35331273486cff1b459b72dc8"
+      },
+      "source": {
+        "authors": [
+          "Henri Darmon",
+          "Andrew Granville"
+        ],
+        "locator": "Printed p. 515 (PDF p. 3), first clause of the question after the ten examples following the Fermat–Catalan conjecture. Section 5.2, pp. 532–533, treats the positive case.",
+        "path": "README.md",
+        "prior_credit": "Darmon and Granville posed the question. The paper credits Blair Kelly III, Reese Scott and Benne de Weger with independently finding the five small examples, and Frits Beukers and Don Zagier with finding the five large examples.",
+        "revision": "908ccfc2a175309aea98b264621e306472f0ac79",
+        "sha256": "d13f146847a2ff08f3e02840b90db9edf22e8d617bd7d663cd3111341da6fc00"
+      },
+      "state": "ready",
+      "target_digest": "2f3f09a9a99d3e2900a8571be2b54ad2cc41aaa35331273486cff1b459b72dc8"
     }
   }
 }
